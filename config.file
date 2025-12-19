@@ -1,0 +1,29 @@
+# === Parámetros básicos ===
+
+# Interfaz LAN donde está la cámara
+IFACE=eth0
+
+# Subred a escanear (LAN de la cámara)
+SUBNET=192.168.1.0/24
+
+# Identificador de cámara (elige UNO)
+# Opción A) por MAC (recomendado)
+#CAMERA_MAC=AC:CC:8E:1F:36:D3
+# Opción B) por nombre/hostname (deja CAMERA_MAC vacío si usas hostname)
+CAMERA_HOST=axis-accc8e1f36d3
+
+# Puertos a exponer (separados por espacios)
+# TCP típicos: HTTP(8765), RTSP(554)
+PORTS_TCP="8765 554"
+# UDP típicos: RTSP(554). Déjalo vacío si no necesitas UDP.
+PORTS_UDP="554"
+
+# Dónde escuchar:
+# - Vacío = detectar IP de Tailscale automáticamente
+# - 0.0.0.0 = escuchar en todas las interfaces (menos seguro)
+# - 100.x.y.z = forzar IP Tailscale concreta
+TAILSCALE_BIND=
+
+# Cada cuántos segundos re-comprobar la IP
+CHECK_INTERVAL=15
+
